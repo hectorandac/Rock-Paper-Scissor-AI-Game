@@ -1,21 +1,15 @@
-FROM nvidia/cuda:11.6.2-base-ubuntu20.04
+FROM python:3.12-slim
 
-RUN apt-get update
-RUN apt-get install software-properties-common -y
-RUN add-apt-repository --yes ppa:deadsnakes/ppa
-RUN apt-get install -y python3.10-dev curl build-essential ffmpeg libsm6 libxext6
-RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10
+RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-ADD . .
+COPY requirements.txt .
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu \
+ && pip install --no-cache-dir -r requirements.txt
 
-RUN pip --version
-RUN pip install nvidia-pyindex
-RUN pip --no-cache install -r requirements.txt
-
-ADD builder.py /usr/local/lib/python3.10/dist-packages/google/protobuf/internal/
+COPY . .
 
 EXPOSE 50051
-ENV PORT 50051
+ENV PORT=50051
 
-CMD python3.10 server.py
+CMD ["python", "server.py"]

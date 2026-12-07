@@ -269,7 +269,7 @@ export default function Home() {
   }
 
   const videoConstraints = {
-    facingMode: { exact: "environment" },
+    facingMode: "environment", // prefer the rear camera, fall back to any camera (laptops)
   };
 
   return (
