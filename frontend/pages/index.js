@@ -275,8 +275,22 @@ export default function Home() {
   return (
     <div className={styles.container}>
       <Head>
-        <title>Rock Paper Scissors</title>
-        <meta name="description" content="Play rock paper scissor with AI" />
+        <title>Rock Paper Scissors AI: Play Against a Camera Hand Gesture Model</title>
+        <meta name="description" content="Play rock paper scissors against an AI in your browser. Show your hand to the camera and a hand gesture classifier trained from scratch reads rock, paper or scissors. Free, no sign-up." />
+        <link rel="canonical" href="https://rps.ai.hect.dev/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Rock Paper Scissors AI: play against a camera hand gesture model" />
+        <meta property="og:description" content="Show your hand to the camera and play rock paper scissors against an AI. Free, in the browser, no sign-up." />
+        <meta property="og:url" content="https://rps.ai.hect.dev/" />
+        <meta name="twitter:card" content="summary" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Rock Paper Scissors AI',
+          url: 'https://rps.ai.hect.dev/', applicationCategory: 'GameApplication', operatingSystem: 'Any (web browser with a camera)',
+          description: 'Play rock paper scissors against an AI that reads your hand gesture from the camera.',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          author: { '@type': 'Person', name: 'Hector Andres Acosta Pozo', url: 'https://hect.dev' },
+          isBasedOn: 'https://github.com/hectorandac/Rock-Paper-Scissor-AI-Game',
+        }) }} />
         <link rel="icon" href="/favicon.png" />
       </Head>
 
